@@ -1,0 +1,13 @@
+# Run 6 — TR-only, 8B token (run1'in daha kısa token bütçeli varyantı).
+# Aynı Gemma4-small mimarisi, aynı hiperparametreler; sadece max_steps farklı.
+#
+# Token hesabı:
+#   batch_size(8) * grad_accum(8) * seq_len(1024) = 65,536 token/step
+#   8e9 / 65,536 ≈ 122,000 step
+#
+# Veri: tek dil (Türkçe), binary .bin — dataset_type run_main.yaml'dan (binary) gelir.
+# Çalıştırırken --train-data ~/data/tokens/turkish ver.
+
+training:
+  max_steps: 122000
+  warmup_steps: 1200   # ~%1, run_main ile orantili (1500/153000)

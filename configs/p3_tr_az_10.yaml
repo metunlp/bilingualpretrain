@@ -1,0 +1,10 @@
+# Phase 3 — TR+AZ 10%, 30B token. TR portion (90%) split 80/20 HPLT2/FineWeb-2.
+data:
+  dataset_type: binary_mix
+  sources:
+    - path: ~/data/tokens/turkish_hplt2
+      weight: 0.72
+    - path: ~/data/tokens/turkish_fineweb
+      weight: 0.18
+    - path: ~/data/tokens/azerbaijani
+      weight: 0.10

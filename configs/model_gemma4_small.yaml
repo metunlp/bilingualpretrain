@@ -1,0 +1,95 @@
+# Small Gemma 4 variant — same architecture as Gemma 4 31B but shrunk so it
+# is actually trainable on a single modest GPU / CPU.
+#
+# All the distinctive Gemma 4 features are kept: sandwich RMSNorm, QK-Norm,
+# 5:1 local:global GQA with layer-type-dependent KV head counts,
+# GeGLU with tanh-approximate GELU, scaled embeddings.
+#
+# Positional encoding and tokenizer are pluggable via the `pe` and
+# `tokenizer` sections (defaults come from base.yaml; override below or
+# pass a separate pe/tokenizer config file).
+#
+# Examples:
+#   # Default RoPE:
+#   python experiments/run_train.py \
+#     --config configs/base.yaml configs/model_gemma4_small.yaml \
+#     --hf-dataset musabg/wikipedia-oscar-tr \
+#     --hf-max-train-samples 10000 --hf-max-val-samples 500 \
+#     --save-dir checkpoints/gemma4_rope
+#
+#   # With Turkish-aware RoPE:
+#   python experiments/run_train.py \
+#     --config configs/base.yaml configs/model_gemma4_small.yaml \
+#     --config configs/pe_rope_turkish.yaml \
+#     --hf-dataset musabg/wikipedia-oscar-tr \
+#     --hf-max-train-samples 10000 --hf-max-val-samples 500 \
+#     --save-dir checkpoints/gemma4_turkish
+#
+#   # With ALiBi hybrid PE:
+#   python experiments/run_train.py \
+#     --config configs/base.yaml configs/model_gemma4_small.yaml \
+#     --config configs/pe_alibi_hybrid.yaml \
+#     --hf-dataset musabg/wikipedia-oscar-tr \
+#     --hf-max-train-samples 10000 --hf-max-val-samples 500 \
+#     --save-dir checkpoints/gemma4_alibi_hybrid
+
+model:
+  architecture: gemma4
+  num_hidden_layers: 12
+  hidden_size: 512
+  intermediate_size: 2048
+  # vocab_size is overridden by the tokenizer at runtime.
+
+  num_attention_heads: 8
+  num_kv_heads_local: 4
+  num_kv_heads_global: 2
+  head_dim: 64  # 512 / 8
+
+  sliding_window: 256
+  local_global_ratio: 5  # 5 local layers per global layer -> global at 5, 11
+
+  norm_eps: 1.0e-6
+  qk_norm: true
+
+  max_seq_len: 1024
+  dropout: 0.0
+  tie_embeddings: true  # tie at small scale to save params
+  embedding_scale: true
+
+# ---- Positional encoding ------------------------------------------------
+# Defaults to base.yaml (type: rope, base: 10000).
+# Override here or pass a separate pe config (configs/pe_*.yaml).
+# Available types: rope, rope_scaled, yarn, rope_turkish,
+#                  alibi, alibi_word, alibi_hybrid
+# pe:
+#   type: alibi_hybrid
+#   intra_word_scale: 0.15
+#   inter_word_scale: 1.0
+
+# ---- Tokenizer -----------------------------------------------------------
+# Defaults to base.yaml (redrussianarmy/gpt2-turkish-cased).
+# Override here to use a different tokenizer:
+# tokenizer:
+#   type: hf_pretrained
+#   pretrained_name_or_path: dbmdz/bert-base-turkish-cased
+#   add_bos: false
+#   add_eos: true
+
+training:
+  batch_size: 4
+  eval_batch_size: 4
+  grad_accum_steps: 4
+  max_steps: 2000
+  warmup_steps: 100
+  lr: 3.0e-4
+  min_lr_ratio: 0.1
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  clip_grad_norm: 1.0
+  precision: bf16
+  aux_loss_weight: 0.0  # dense model
+  log_interval: 10
+  eval_interval: 200
+  eval_batches: 20
+  save_interval: 500
+  num_workers: 0

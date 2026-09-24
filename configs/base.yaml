@@ -1,0 +1,56 @@
+# Base configuration — shared defaults for all experiments.
+# Override any section by passing additional --config files (later files win).
+#
+# Config composition order:
+#   --config base.yaml  model_*.yaml  [pe_*.yaml]  [data_*.yaml]  [train_*.yaml]
+#
+# The `model` section is NOT included here — it must come from a model config
+# (e.g. model_gpt_oss_small.yaml or model_gemma4_small.yaml).
+
+seed: 42
+
+data:
+  dataset_type: auto
+  text_column: text
+  parquet_batch_size: 1024
+
+# ---- Tokenizer -----------------------------------------------------------
+# Change pretrained_name_or_path to use a different HuggingFace tokenizer.
+tokenizer:
+  type: hf_pretrained
+  pretrained_name_or_path: redrussianarmy/gpt2-turkish-cased
+  add_bos: false
+  add_eos: true
+
+# ---- Positional encoding -------------------------------------------------
+# Change type to switch PE. Override with a pe_*.yaml config for full params.
+# Available types:
+#   rope            - Standard RoPE (params: base)
+#   rope_scaled     - Scaled RoPE (params: base, scaling_type, scaling_factor)
+#   yarn            - YaRN (params: base, scaling_factor, beta_fast, beta_slow)
+#   rope_turkish    - Turkish word-aware RoPE (params: base, intra_word_scale)
+#   alibi           - ALiBi (no extra params)
+#   alibi_word      - Word-aware ALiBi (no extra params)
+#   alibi_hybrid    - Hybrid ALiBi (params: intra_word_scale, inter_word_scale)
+pe:
+  type: rope
+  base: 10000.0
+
+training:
+  batch_size: 2
+  eval_batch_size: 2
+  grad_accum_steps: 4
+  max_steps: 1000
+  warmup_steps: 100
+  lr: 3.0e-4
+  min_lr_ratio: 0.1
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  clip_grad_norm: 1.0
+  precision: bf16
+  aux_loss_weight: 0.0
+  log_interval: 10
+  eval_interval: 100
+  eval_batches: 20
+  save_interval: 100
+  num_workers: 0

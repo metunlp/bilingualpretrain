@@ -1,0 +1,8 @@
+# Phase 2 — TR/EN 90/10 (10B, oran taraması). max_steps run_main.yaml'dan (153000).
+data:
+  dataset_type: binary_mix
+  sources:
+    - path: ~/data/tokens/turkish
+      weight: 0.9
+    - path: ~/data/tokens/english
+      weight: 0.1

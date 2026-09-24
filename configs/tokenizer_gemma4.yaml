@@ -1,0 +1,5 @@
+tokenizer:
+  type: hf_pretrained
+  pretrained_name_or_path: google/gemma-4-E2B-it
+  add_bos: true
+  add_eos: true

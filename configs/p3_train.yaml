@@ -1,0 +1,8 @@
+# Phase 3 — 30B token training budget (3x Phase 1/2's ~10B).
+# Overrides run_main.yaml's max_steps/save_interval. keep_last prunes older
+# checkpoints after each save so a 459000-step run doesn't fill the disk with
+# ~92 x 2.2GB checkpoints -- only the last 3 (~6.6GB) are kept locally.
+training:
+  max_steps: 459000
+  save_interval: 5000
+  keep_last: 3

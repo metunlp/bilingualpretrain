@@ -1,0 +1,9 @@
+# Phase 3 — TR-only, 30B token. TR = 80% HPLT2 / 20% FineWeb-2 (see p3_train.yaml
+# for the token-budget rationale; HPLT2 alone is 23.4B, short of the 30B needed).
+data:
+  dataset_type: binary_mix
+  sources:
+    - path: ~/data/tokens/turkish_hplt2
+      weight: 0.8
+    - path: ~/data/tokens/turkish_fineweb
+      weight: 0.2
