@@ -18,12 +18,12 @@ web-crawled text. The working assumption was that all articles came from
 ## Method
 
 Each entry's title and author were matched against the official table of
-contents published by TDK for each 2026 issue of *Türk Dili*
-(tdk.gov.tr), and, where an exact title match could not be found in a 2026
-issue, against TDK's own PDF archive (tdk.gov.tr/wp-content/uploads/...),
-whose upload path encodes the original publication month.
+contents published by TDK for each issue of *Türk Dili* (tdk.gov.tr), and
+cross-checked against TDK's per-article PDF archive
+(tdk.gov.tr/wp-content/uploads/...), whose PDF header prints the issue's
+own volume/issue/month/year.
 
-## Confirmed matches (12 of 20)
+## Confirmed matches — 2026 issues (12 of 20)
 
 | # | source file | Title | Author | Issue |
 |---|---|---|---|---|
@@ -40,50 +40,49 @@ whose upload path encodes the original publication month.
 | 11 | `3.txt` | Han'ın Arka Kapıları | Sibel Oğuz | April 2026 |
 | 12 | `4.txt` | Tabiat Günlüğü: Büyü İçinde Yuvarlanıyor İlkyaz | İsmail Karakurt | April 2026 |
 
-Note: TDK's own site lists "Sayı: 891" for both the March and April 2026
-announcement pages, which looks like a labeling error on their end rather
-than an actual duplicate issue number; the exact issue number for the
-April articles should be confirmed against the printed cover if it is
-ever needed for a formal citation.
+Note: TDK's own site labels both the March and April 2026 announcement
+pages "Sayı: 891" — likely a labeling error on their end; confirm the
+exact April issue number against the printed cover if needed for a formal
+citation.
 
-## Contamination-risk flag — 3 of 20 predate 2026
+## Contamination-risk flag — 7 of 20 predate 2026
 
-Three articles in the set are **not** from 2026 issues, contradicting the
-contamination-free assumption above. TDK's PDF archive dates them well
-before a typical pretraining cutoff:
+Seven articles in the set are **not** from 2026 issues, contradicting the
+contamination-free assumption above. Each is dated from its own PDF header
+on tdk.gov.tr (volume/issue/month/year printed on the article itself):
 
-| # | source file | Title | Author | Actual publication | Evidence |
+| # | source file | Title | Author | Actual issue | Evidence |
 |---|---|---|---|---|---|
-| 13 | `999.txt` | Saniye Teyzenin Kedileri | Ahmet Yılmaz | **April 2024** | [PDF upload path `2024/04`](https://tdk.gov.tr/wp-content/uploads/2024/04/Ahmet-Yilmaz-_o_-SANIYE-TEYZENIN-KEDILERI-_-4.pdf) |
-| 14 | `155.txt` | Yitirdiklerimiz — Prof. Dr. Zeynep Korkmaz | Şener Mete | **March 2025** | [PDF upload path `2025/03`](https://tdk.gov.tr/wp-content/uploads/2025/03/YITIRDIKLERIMIZ.pdf) |
-| 15 | `123.txt` | İlk Tanışma/Karşılaşma, Diriliş Gazetesi, Okul Yılları 1983-1990 (Part I) | Mustafa Kirenci | **August 2025** | [PDF upload path `2025/08`](https://tdk.gov.tr/wp-content/uploads/2025/08/Mustafa-Kirenci-_-E-_-Ilk-karsilasma-dirilis-gazetesi.-_10.pdf); its sequel "Diriliş Yılları" (`222.txt`, above) ran in the confirmed February 2026 issue. |
+| 13 | `999.txt` | Saniye Teyzenin Kedileri | Ahmet Yılmaz | **April 2024** | [PDF](https://tdk.gov.tr/wp-content/uploads/2024/04/Ahmet-Yilmaz-_o_-SANIYE-TEYZENIN-KEDILERI-_-4.pdf) |
+| 14 | `155.txt` | Yitirdiklerimiz — Prof. Dr. Zeynep Korkmaz | Şener Mete | **No. 879, March 2025** | [PDF](https://tdk.gov.tr/wp-content/uploads/2025/03/YITIRDIKLERIMIZ.pdf); confirmed in No. 879's table of contents |
+| 15 | `15.txt` | Geçmişe Ait Notlar (Part II) | Âlim Kahraman | **No. 879, March 2025** | Confirmed in No. 879's table of contents. This is a monthly diary series — Part III ran in No. 880/April 2025, Part IV in No. 881/May 2025 (headers verified), so Part II falls in No. 879/March 2025 |
+| 16 | `12.txt` | Dr. Murat Gök Anısına | Erkan Akkuş | **No. 881, May 2025** | [PDF](https://tdk.gov.tr/wp-content/uploads/2025/05/Erkan-Akkus-_Anma_-Dr.-Murat-Gok-Anisina_-3.pdf) — header reads "ANMA MAYIS 2025 Yıl: 73 Sayı: 881"; also in No. 881's table of contents |
+| 17 | `14.txt` | Kuşlar ve Geçmeyen Şeyler Üzerine | Seda Altundal | **No. 881, May 2025** | Kitaplık (book review) section of No. 881's table of contents |
+| 18 | `123.txt` | İlk Tanışma, Diriliş Gazetesi, Okul Yılları 1983-1990 (Part I) | Mustafa Kirenci | **No. 881, May 2025** | Confirmed by exact title match in No. 881's table of contents. Note: a similarly-titled but distinct piece, "İlk Karşılaşma, Diriliş Gazetesi, Okul Yılları (1983-1990)", ran in No. 884/August 2025 — do not conflate the two when citing. |
+| 19 | `666.txt` | Yine Geç Kaldım Anne | Mustafa Çiftci | **No. 884, August 2025** | [PDF](https://tdk.gov.tr/wp-content/uploads/2025/09/Mustafa-Ciftci-_-D-_-Yine-Gec-Kaldim-Anne-_2.pdf) — header reads "TÜRK DİLİ AĞUSTOS 2025 Yıl: 73 Sayı: 884"; confirmed in No. 884's table of contents |
 
-`999.txt` in particular (April 2024) may predate the pretraining cutoff of
-some models by only a few months, so it should not be assumed
-contamination-free without further checking. Any paper text or README
-claiming "all 2026, hence contamination-free" should be corrected — either
-by excluding these three texts from the held-out set, or by qualifying the
-claim (e.g. "predominantly 2026, with three texts from 2024–2025").
+`999.txt` (April 2024) is the most serious case — it may predate the
+pretraining cutoff of some models by only a few months, so it should not
+be assumed contamination-free without further checking. Any paper text or
+README claiming "all 2026, hence contamination-free" needs correction —
+either exclude these seven texts from the held-out set, or qualify the
+claim (e.g. "predominantly 2026, with several texts from 2024–2025").
 
-## Unresolved — issue not confirmed (5 of 20)
-
-The following 5 articles could not be matched to a specific 2026 issue
-(checked against the full tables of contents for January–July 2026) or
-located in TDK's PDF archive by title search. They may belong to an
-issue published after July 2026 (TDK's online back-issue archive only
-listed through July at the time of this check) or to an older issue not
-indexed by title search:
+## Unresolved — issue not confirmed (1 of 20)
 
 | # | source file | Title | Author |
 |---|---|---|---|
-| 16 | `12.txt` | Dr. Murat Gök Anısına | Erkan Akkuş |
-| 17 | `14.txt` | Kuşlar ve Geçmeyen Şeyler Üzerine | Seda Altundal |
-| 18 | `15.txt` | Geçmişe Ait Notlar (Part II) | Âlim Kahraman |
-| 19 | `444.txt` | Ah İstanbul! | Ayşe Yazıcı Yavuz |
-| 20 | `666.txt` | Yine Geç Kaldım Anne | Mustafa Çiftci |
+| 20 | `444.txt` | Ah İstanbul! | Ayşe Yazıcı Yavuz |
 
-All 20 entries in `tdk_2026.jsonl` are accounted for across the three
-tables above (12 confirmed + 3 contamination-risk + 5 unresolved = 20).
+Ayşe Yazıcı Yavuz is a long-time, recurring *Türk Dili* contributor (other
+confirmed pieces by her: "Sandık Lekesi", No. 836/August 2021; "En Büyük
+Suç", October 2021; "İsmiyle Müsemma", No. 856/April 2023), but "Ah
+İstanbul!" specifically could not be matched to an issue — checked against
+every 2026 issue January–August, and against her other known publications,
+with no match found.
+
+All 20 entries in `tdk_2026.jsonl` are accounted for: 12 confirmed 2026 +
+7 confirmed pre-2026 (contamination risk) + 1 unresolved = 20.
 
 ## License / copyright
 
